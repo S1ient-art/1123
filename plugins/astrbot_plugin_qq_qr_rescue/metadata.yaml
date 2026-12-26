@@ -1,0 +1,4 @@
+name: qq_qr_rescue
+desc: QQ 掉线时从 noVNC 抓取登录二维码，裁剪放大后直接发出来
+author: dsh-go
+version: 1.0.0

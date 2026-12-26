@@ -1,0 +1,10 @@
+name: journey_diary
+display_name: 旅行日记
+desc: 和「环游世界」配套：翻她的旅行日记、按关键词搜、看今天做了什么和住在哪
+author: dsh-go
+version: 1.3.0
+views:
+  - name: diary
+    target: plugin_page
+    title: 旅行日记
+    icon: logo.png

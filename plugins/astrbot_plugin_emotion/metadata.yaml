@@ -1,0 +1,10 @@
+name: emotion
+display_name: 情感
+desc: 八维情感 + 会演的人格：她会有情绪、会慢慢变软，也会在你忙的时候主动来找你
+author: dsh-go
+version: 1.6.5
+views:
+  - name: emotion
+    target: plugin_page
+    title: 情感
+    icon: logo.png

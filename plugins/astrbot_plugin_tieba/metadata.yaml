@@ -1,0 +1,7 @@
+name: astrbot_plugin_tieba
+display_name: 贴吧签到与监控
+author: dsh-user
+version: v1.0.0
+desc: 网页版百度贴吧自动签到 + 吧内新帖关键词监控推送（需自备 BDUSS）
+astrbot_version: ">=4.0.0"
+repo: ""

@@ -1,0 +1,109 @@
+{
+  "data": {
+    "type": "object",
+    "description": "① 数据",
+    "items": {
+      "journey_path": {
+        "type": "string",
+        "description": "journey 存档路径",
+        "default": "",
+        "hint": "留空自动找 data/journey_save/journey.json（存档在插件外面，重装不丢）。自己改过位置时再填。"
+      }
+    }
+  },
+  "display": {
+    "type": "object",
+    "description": "② 展示",
+    "items": {
+      "page_size": {
+        "type": "int",
+        "description": "命令一次显示几天",
+        "default": 10,
+        "slider": {
+          "min": 1,
+          "max": 30,
+          "step": 1
+        }
+      }
+    }
+  },
+  "hub": {
+    "type": "object",
+    "description": "③ DSH 同步",
+    "items": {
+      "hub_url": {
+        "type": "string",
+        "description": "DSH 记忆中枢地址",
+        "default": "http://127.0.0.1:7799",
+        "hint": "DSH 侧的 memory-hub 服务，日记会写到这儿，DSH 里就能查到。"
+      },
+      "hub_sync": {
+        "type": "bool",
+        "description": "把日记同步进 DSH 记忆中枢",
+        "default": true
+      }
+    }
+  },
+  "ssh": {
+    "type": "object",
+    "description": "④ SSH 备份（可选）",
+    "items": {
+      "ssh_host": {
+        "type": "string",
+        "description": "SSH 主机",
+        "default": "",
+        "hint": "填服务器地址，比如 1.2.3.4 或 example.com。留空就不同步。"
+      },
+      "ssh_port": {
+        "type": "int",
+        "description": "端口",
+        "default": 22,
+        "slider": {
+          "min": 1,
+          "max": 65535,
+          "step": 1
+        }
+      },
+      "ssh_user": {
+        "type": "string",
+        "description": "用户名",
+        "default": "",
+        "hint": "比如 root 或 ubuntu"
+      },
+      "ssh_password": {
+        "type": "string",
+        "description": "密码",
+        "default": "",
+        "secret": true,
+        "hint": "能用密钥就用密钥，密码是明文存在配置里的。"
+      },
+      "ssh_key": {
+        "type": "string",
+        "description": "私钥路径",
+        "default": "",
+        "hint": "AstrBot 容器里的路径，比如 /root/.ssh/id_ed25519。填了就优先用密钥。"
+      },
+      "ssh_remote_dir": {
+        "type": "string",
+        "description": "远程目录",
+        "default": "~/journey-diary"
+      },
+      "ssh_auto": {
+        "type": "bool",
+        "description": "定时自动同步",
+        "default": false
+      },
+      "ssh_interval_hours": {
+        "type": "int",
+        "description": "自动同步间隔（小时）",
+        "default": 6,
+        "slider": {
+          "min": 1,
+          "max": 72,
+          "step": 1
+        }
+      }
+    },
+    "collapsed": true
+  }
+}

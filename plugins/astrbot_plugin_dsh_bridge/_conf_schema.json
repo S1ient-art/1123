@@ -1,0 +1,22 @@
+{
+  "angel_db": {
+    "description": "天使之魂数据库绝对路径；留空自动在 data 目录里找",
+    "type": "string",
+    "default": ""
+  },
+  "port": {
+    "description": "本地 HTTP 服务端口（鲸鱼娘从这里读）",
+    "type": "int",
+    "default": 7788
+  },
+  "host": {
+    "description": "监听地址，保持 127.0.0.1 即可",
+    "type": "string",
+    "default": "127.0.0.1"
+  },
+  "keep_per_session": {
+    "description": "每个会话缓存多少条对话",
+    "type": "int",
+    "default": 40
+  }
+}

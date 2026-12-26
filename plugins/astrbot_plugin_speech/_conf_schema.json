@@ -1,0 +1,159 @@
+{
+  "base": {
+    "type": "object",
+    "description": "① 言谈",
+    "items": {
+      "speech_enabled": {
+        "type": "bool",
+        "description": "启用言谈优化",
+        "default": true
+      },
+      "style_level": {
+        "type": "int",
+        "description": "网络语用量（0-100）",
+        "default": 30,
+        "slider": {
+          "min": 0,
+          "max": 100,
+          "step": 5
+        },
+        "hint": "0-20 不用；21-40 每轮 1 个；41-70 每轮 2 个；71-100 每轮 3 个。人格只筛素材类型，不乘倍率。"
+      },
+      "postprocess_enabled": {
+        "type": "bool",
+        "description": "回复后处理（去 AI 公式腔）",
+        "default": true
+      },
+      "inject_budget": {
+        "type": "int",
+        "description": "注入字数上限",
+        "default": 120,
+        "slider": {
+          "min": 60,
+          "max": 300,
+          "step": 20
+        }
+      },
+      "refresh_hours": {
+        "type": "int",
+        "description": "素材刷新间隔（小时）",
+        "default": 6,
+        "slider": {
+          "min": 1,
+          "max": 72,
+          "step": 1
+        }
+      },
+      "timeout_sec": {
+        "type": "int",
+        "description": "单次请求超时（秒）",
+        "default": 8,
+        "slider": {
+          "min": 3,
+          "max": 30,
+          "step": 1
+        }
+      },
+      "quote_cooldown_hours": {
+        "type": "int",
+        "description": "同一素材冷却（小时）",
+        "default": 6,
+        "slider": {
+          "min": 1,
+          "max": 72,
+          "step": 1
+        }
+      },
+      "sources": {
+        "type": "list",
+        "description": "启用的素材源",
+        "default": [
+          "weibo",
+          "bilibili",
+          "baidu",
+          "toutiao",
+          "douyin",
+          "cnmeme",
+          "cnmeme_emotion",
+          "cnmeme_meme"
+        ],
+        "options": [
+          "weibo",
+          "bilibili",
+          "baidu",
+          "toutiao",
+          "douyin",
+          "cnmeme",
+          "cnmeme_emotion",
+          "cnmeme_meme"
+        ],
+        "labels": [
+          "微博热搜",
+          "B站热搜",
+          "百度热搜",
+          "今日头条",
+          "抖音热榜",
+          "梗百科最新",
+          "梗百科·情绪表达",
+          "梗百科·玩梗"
+        ],
+        "render_type": "checkbox"
+      },
+      "blacklist_words": {
+        "type": "list",
+        "description": "自定义屏蔽词",
+        "default": []
+      },
+      "serious_topics": {
+        "type": "list",
+        "description": "严肃话题词（命中后不用素材）",
+        "default": []
+      },
+      "net_enabled": {
+        "type": "bool",
+        "description": "读懂用户的网络表达（建库+匹配）",
+        "default": true
+      },
+      "net_terms": {
+        "type": "list",
+        "description": "额外要扒的网络表达词",
+        "default": [],
+        "hint": "默认内置 60 多个常见网络词，这里可以加你常说的。"
+      },
+      "net_refresh_hours": {
+        "type": "int",
+        "description": "网络表达库自动刷新间隔（小时）",
+        "default": 6,
+        "slider": {
+          "min": 1,
+          "max": 72,
+          "step": 1
+        },
+        "hint": "后台自动扒网络表达，每次最多 15 条新词；内置 60+ 种子词，刷几轮就建完。"
+      },
+      "min_score": {
+        "type": "int",
+        "description": "素材入库门槛分（0-100）",
+        "default": 60,
+        "slider": {
+          "min": 30,
+          "max": 90,
+          "step": 5
+        },
+        "hint": "先给素材分类（情感表达/梗/时事热点），再打分，低于门槛的不入库；时事热点每轮最多带 1 条，且和「可用说法」分开注入。"
+      }
+    }
+  },
+  "learn": {
+    "type": "object",
+    "description": "② 共享",
+    "collapsed": true,
+    "items": {
+      "use_astrbot_search": {
+        "type": "bool",
+        "description": "允许用 AstrBot 内置搜索增援",
+        "default": true
+      }
+    }
+  }
+}

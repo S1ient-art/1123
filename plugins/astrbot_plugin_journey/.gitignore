@@ -1,0 +1,3 @@
+# 运行期缓存、下载图片和照片库
+data/*
+!data/china_divisions.json

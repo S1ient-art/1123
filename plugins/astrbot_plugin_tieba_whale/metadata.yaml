@@ -1,0 +1,7 @@
+name: astrbot_plugin_tieba_whale
+display_name: 贴吧鲸鱼
+author: dsh-user
+version: v1.0.0
+desc: 按生物钟自己逛贴吧、读帖、写日报与两本日记，把值得的推给你（纯只读）
+astrbot_version: ">=4.5.0"
+repo: ""

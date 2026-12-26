@@ -1,0 +1,278 @@
+{
+  "trip": {
+    "type": "object",
+    "description": "① 出发与预算",
+    "items": {
+      "home_city": {
+        "type": "string",
+        "description": "初始出发城市（家）",
+        "default": "无锡",
+        "hint": "写市名或县名都行，比如 大理。这里是出发地、钱花完回来的地方，家具也寄到这里。也可以在聊天里改：/journey 出发地 大理"
+      },
+      "budget": {
+        "type": "int",
+        "description": "出门带多少钱",
+        "default": 8000,
+        "slider": {
+          "min": 1000,
+          "max": 100000,
+          "step": 500
+        }
+      },
+      "daily_cost": {
+        "type": "int",
+        "description": "每天市内交通杂费（元）",
+        "default": 30,
+        "slider": {
+          "min": 0,
+          "max": 500,
+          "step": 10
+        },
+        "hint": "住宿、吃饭、购物、娱乐都另算。"
+      },
+      "photo_auto_send": {
+        "type": "bool",
+        "description": "拍照后自动发到聊天",
+        "default": true,
+        "hint": "她拍到照片会直接发出来，不用命令；每天最多一张。"
+      },
+      "photo_prefetch": {
+        "type": "bool",
+        "description": "行动时提前扒图建库",
+        "default": true,
+        "hint": "走到景点/自然/古迹/吃当地菜时顺手把图存进照片库并分长期/短期，你发照片时直接取，快很多。"
+      },
+      "auto_photo": {
+        "type": "bool",
+        "description": "拍照活动自动配图",
+        "default": true
+      },
+      "prefecture_rate": {
+        "type": "int",
+        "description": "地级市市区概率（%）",
+        "default": 50,
+        "slider": {
+          "min": 0,
+          "max": 100,
+          "step": 10
+        },
+        "hint": "选下一座城时：省会/直辖市固定约三成；剩下的按这个比例优先去地级市的市辖区，其余随机（县/县级市）。"
+      }
+    }
+  },
+  "rhythm": {
+    "type": "object",
+    "description": "② 时间与节奏",
+    "items": {
+      "time_scale": {
+        "type": "string",
+        "description": "时间倍率",
+        "default": "24",
+        "options": [
+          "1",
+          "2",
+          "6",
+          "12",
+          "24",
+          "144",
+          "1440"
+        ],
+        "labels": [
+          "1 倍 · 1 天 = 24 小时",
+          "2 倍 · 12 小时",
+          "6 倍 · 4 小时",
+          "12 倍 · 2 小时",
+          "24 倍 · 1 小时",
+          "144 倍 · 10 分钟",
+          "1440 倍 · 1 分钟"
+        ],
+        "subtitles": [
+          "真实节奏",
+          "慢",
+          "中",
+          "默认",
+          "快",
+          "很快",
+          "测试用"
+        ],
+        "hint": "走真实时间，按倍率折算成她的旅行天数；离线时最多补 7 天。"
+      },
+      "min_stay_days": {
+        "type": "int",
+        "description": "每座城市最少待几天",
+        "default": 1,
+        "slider": {
+          "min": 1,
+          "max": 7,
+          "step": 1
+        }
+      },
+      "max_stay_days": {
+        "type": "int",
+        "description": "每座城市最多待几天",
+        "default": 3,
+        "slider": {
+          "min": 1,
+          "max": 7,
+          "step": 1
+        },
+        "hint": "和最小值相同就是固定停留天数。"
+      },
+      "check_interval_sec": {
+        "type": "string",
+        "description": "多久检查一次该不该换天",
+        "default": "1800",
+        "options": [
+          "300",
+          "1800",
+          "3600",
+          "21600"
+        ],
+        "labels": [
+          "5 分钟",
+          "30 分钟",
+          "1 小时",
+          "6 小时"
+        ],
+        "subtitles": [
+          "调试用",
+          "默认",
+          "更省电",
+          "几乎不查"
+        ],
+        "hint": "实际会取它和步长一半里更短的那个。"
+      }
+    }
+  },
+  "life": {
+    "type": "object",
+    "description": "③ 吃喝玩乐",
+    "items": {
+      "hunger_enabled": {
+        "type": "bool",
+        "description": "开启饥饿与食物系统",
+        "default": true,
+        "hint": "关掉后不再掉饱食度，也不用囤吃的。"
+      },
+      "fun_rate": {
+        "type": "int",
+        "description": "娱乐活动频率",
+        "default": 60,
+        "slider": {
+          "min": 0,
+          "max": 100,
+          "step": 10
+        },
+        "hint": "0 只赶路打卡，100 天天在玩（线下、游戏、社交都受影响）。"
+      },
+      "hotspot_enabled": {
+        "type": "bool",
+        "description": "看本地实时热点（庙会/网红点/预警）",
+        "default": true,
+        "hint": "热点会影响她当天的安排和自己的看法。"
+      },
+      "max_pack": {
+        "type": "int",
+        "description": "背包最多装几件",
+        "default": 12,
+        "slider": {
+          "min": 4,
+          "max": 30,
+          "step": 1
+        }
+      }
+    },
+    "collapsed": true
+  },
+  "online": {
+    "type": "object",
+    "description": "④ 网购与快递",
+    "items": {
+      "online_rate": {
+        "type": "int",
+        "description": "网购频率",
+        "default": 60,
+        "slider": {
+          "min": 0,
+          "max": 100,
+          "step": 10
+        },
+        "hint": "0 完全不网购；越高越常下单，快递会寄到当时所在的城市。"
+      },
+      "furniture_enabled": {
+        "type": "bool",
+        "description": "允许网购家具",
+        "default": true,
+        "hint": "家具寄回出发城市，回家时心情恢复更快。"
+      },
+      "weather_enabled": {
+        "type": "bool",
+        "description": "接入实时天气",
+        "default": true,
+        "hint": "Open-Meteo（免 Key），按所在城市取天气；取不到退回随机。"
+      }
+    },
+    "collapsed": true
+  },
+  "pet": {
+    "type": "object",
+    "description": "⑤ 宠物",
+    "items": {
+      "pet_enabled": {
+        "type": "bool",
+        "description": "允许在路上收养宠物",
+        "default": true,
+        "hint": "关掉后不再遇到新宠物，已养的那只也不会每天出现。"
+      },
+      "pet_adopt_rate": {
+        "type": "int",
+        "description": "遇到宠物的概率（每天）",
+        "default": 5,
+        "slider": {
+          "min": 0,
+          "max": 50,
+          "step": 1
+        },
+        "hint": "按百分比。5 大约二十天遇到一只；0 就是永远不养。"
+      }
+    },
+    "collapsed": true
+  },
+  "phone": {
+    "type": "object",
+    "description": "⑥ 手机",
+    "items": {
+      "phone_enabled": {
+        "type": "bool",
+        "description": "她有手机（电量、拍照、发动态）",
+        "default": true,
+        "hint": "关掉后不再耗电，也不会拍照发动态；网购和线上娱乐不再受电量限制。"
+      }
+    },
+    "collapsed": true
+  },
+  "dialog": {
+    "type": "object",
+    "description": "⑦ 对话与记忆",
+    "items": {
+      "inject_enabled": {
+        "type": "bool",
+        "description": "聊天时告诉她行程、天气、心情",
+        "default": true,
+        "hint": "关掉后聊天里她不会提旅行的事。"
+      },
+      "write_hub": {
+        "type": "bool",
+        "description": "到新城市时写进共享记忆中枢",
+        "default": true,
+        "hint": "需要 DSH 侧的记忆中枢（127.0.0.1:7799）在跑。"
+      },
+      "hub_url": {
+        "type": "string",
+        "description": "记忆中枢地址",
+        "default": "http://127.0.0.1:7799"
+      }
+    },
+    "collapsed": true
+  }
+}

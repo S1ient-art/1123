@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>情感</title>
+<style>
+  :root{--bg:#0f1117;--card:#171a23;--line:#262a36;--text:#e6e8ee;--muted:#8b90a0;--accent:#5b8cff;--good:#3ecf8e;--warn:#f5a623;--pink:#ff6b81;--viol:#a78bfa}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.6 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;background:var(--bg);color:var(--text);padding:16px;min-height:100vh}
+  .wrap{max-width:780px;margin:0 auto}
+  h1{font-size:18px;margin:0 0 2px}
+  .sub{color:var(--muted);font-size:12px;margin-bottom:14px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+  .panel h2{font-size:12px;color:var(--muted);margin:0 0 10px;font-weight:500;letter-spacing:.5px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:620px){.grid{grid-template-columns:1fr}}
+  .stage{font-size:22px;font-weight:700}
+  .stage small{color:var(--muted);font-size:12px;font-weight:400;display:block;margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{font-size:11px;color:#c9cdd9;background:#1f2433;border:1px solid #2c3346;border-radius:99px;padding:2px 8px}
+  .trait{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12px}
+  .trait .n{width:34px;color:var(--muted)}
+  .trait .bar{flex:1;height:6px;background:#222636;border-radius:99px;overflow:hidden}
+  .trait .bar>i{display:block;height:100%;border-radius:99px}
+  .trait .v{width:30px;text-align:right;color:#c9cdd9}
+  .ev{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed #232838;font-size:12px;align-items:baseline}
+  .ev:last-child{border-bottom:0}
+  .ev .d{width:22px;color:var(--accent);flex:none}
+  .ev .why{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ev .t{color:var(--muted);white-space:nowrap;font-size:11px}
+  .pos{color:var(--good)} .neg{color:#ff7b72}
+  .legend{display:flex;gap:12px;font-size:11px;color:var(--muted);margin-top:6px}
+  .legend i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+  #err{display:none;color:var(--warn);font-size:12px;background:#241f14;border:1px solid #4a3a17;border-radius:10px;padding:10px;margin-bottom:12px;white-space:pre-wrap}
+  .muted-empty{color:var(--muted);font-size:12px;padding:6px 0}
+  svg{display:block;max-width:100%}
+  .radar{max-width:280px;margin:0 auto}
+  .pro{font-size:12px;color:#c9cdd9;padding:5px 0;border-bottom:1px dashed #232838}
+  .pro:last-child{border-bottom:0}
+  .pro span{color:var(--muted);font-size:11px;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div style="display:flex;align-items:flex-start;gap:10px">
+    <div>
+      <h1>情感</h1>
+      <div class="sub">八维情感 · 会慢慢变的人格 · 她现在的样子</div>
+    </div>
+    <button id="refresh" style="margin-left:auto;flex:none;background:#1d2130;border:1px solid #262a36;color:#8b90a0;border-radius:10px;padding:6px 12px;font-size:12px">刷新</button>
+  </div>
+  <div id="err"></div>
+
+  <div class="panel">
+    <div class="stage" id="stage">—<small id="stageDesc"></small></div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>八边形</h2>
+      <div class="radar" id="radar"></div>
+    </div>
+    <div class="panel">
+      <h2>人格</h2>
+      <div id="traits"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>最近 30 天</h2>
+    <div id="curve"></div>
+    <div class="legend">
+      <span><i style="background:var(--accent)"></i>喜</span>
+      <span><i style="background:var(--viol)"></i>哀</span>
+      <span><i style="background:var(--good)"></i>亲</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>情感事件</h2>
+      <div id="events"></div>
+    </div>
+    <div class="panel">
+      <h2>主动消息</h2>
+      <div id="proactive"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

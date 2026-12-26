@@ -1,0 +1,37 @@
+{
+  "hub_url": {
+    "description": "记忆中枢地址（DSH 侧 memory-hub，默认 127.0.0.1:7799）",
+    "type": "string",
+    "default": "http://127.0.0.1:7799"
+  },
+  "inject_enabled": {
+    "description": "每轮对话前检索共享记忆并注入提示词",
+    "type": "bool",
+    "default": true
+  },
+  "inject_limit": {
+    "description": "每次最多注入几条",
+    "type": "int",
+    "default": 6
+  },
+  "writeback_enabled": {
+    "description": "把用户透露的新事实写回中枢（只收第一人称陈述，过滤敏感内容）",
+    "type": "bool",
+    "default": true
+  },
+  "write_per_10min": {
+    "description": "每个会话 10 分钟内最多写几条（防噪音）",
+    "type": "int",
+    "default": 3
+  },
+  "min_chars": {
+    "description": "事实候选的最短长度",
+    "type": "int",
+    "default": 8
+  },
+  "max_chars": {
+    "description": "事实候选的最长长度",
+    "type": "int",
+    "default": 120
+  }
+}

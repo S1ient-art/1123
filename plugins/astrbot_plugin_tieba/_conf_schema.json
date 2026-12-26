@@ -1,0 +1,58 @@
+{
+  "bduss": {
+    "type": "string",
+    "description": "贴吧登录 Cookie 中的 BDUSS",
+    "hint": "浏览器登录 tieba.baidu.com 后，F12 → Application → Cookies → 复制 BDUSS 的值。等同密码，请用小号。",
+    "default": ""
+  },
+  "stoken": {
+    "type": "string",
+    "description": "可选的 STOKEN（同一 Cookie 里可找到）",
+    "default": ""
+  },
+  "user_agent": {
+    "type": "string",
+    "description": "请求 UA，一般不用改",
+    "default": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+  },
+  "sign_enabled": {
+    "type": "bool",
+    "description": "开启每日自动签到",
+    "default": true
+  },
+  "sign_forums": {
+    "type": "list",
+    "description": "要签到的吧（留空 = 自动读取账号关注的吧）",
+    "default": []
+  },
+  "sign_window_start": {
+    "type": "string",
+    "description": "签到时间窗口开始（HH:MM，窗口内随机时刻执行）",
+    "default": "08:00"
+  },
+  "sign_window_end": {
+    "type": "string",
+    "description": "签到时间窗口结束（HH:MM）",
+    "default": "10:00"
+  },
+  "monitor_forums": {
+    "type": "list",
+    "description": "要监控新帖的吧",
+    "default": []
+  },
+  "monitor_keywords": {
+    "type": "list",
+    "description": "关键词（命中才推送；留空则只记录不推送）",
+    "default": []
+  },
+  "monitor_interval_minutes": {
+    "type": "int",
+    "description": "监控间隔（分钟，最小 10）",
+    "default": 30
+  },
+  "request_delay_ms": {
+    "type": "int",
+    "description": "两次请求之间的随机间隔上限（毫秒）",
+    "default": 2500
+  }
+}

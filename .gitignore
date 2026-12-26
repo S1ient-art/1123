@@ -6,3 +6,9 @@ desktop.ini
 # 日志和本地环境变量
 *.log
 .env
+
+# Python 缓存和虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+venv/

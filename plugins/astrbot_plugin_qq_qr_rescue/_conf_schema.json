@@ -1,0 +1,109 @@
+{
+  "vnc_url": {
+    "type": "string",
+    "description": "noVNC WebSocket 地址",
+    "default": "ws://127.0.0.1:6081/websockify",
+    "hint": "例如 ws://127.0.0.1:6081/websockify"
+  },
+  "vnc_password": {
+    "type": "string",
+    "description": "noVNC 密码",
+    "default": "",
+    "secret": true,
+    "hint": "必填：填写你自己的 noVNC/VNC 密码。仓库不附带默认密码。"
+  },
+  "timeout": {
+    "type": "int",
+    "description": "连接超时（秒）",
+    "default": 12
+  },
+  "refresh_x": {
+    "type": "int",
+    "description": "刷新二维码的点击位置 X",
+    "default": 640
+  },
+  "refresh_y": {
+    "type": "int",
+    "description": "刷新二维码的点击位置 Y",
+    "default": 439
+  },
+  "refresh_wait": {
+    "type": "int",
+    "description": "点击刷新后等待几秒再抓图",
+    "default": 5
+  },
+  "crop_left": {
+    "type": "int",
+    "description": "裁剪左边界",
+    "default": 542
+  },
+  "crop_top": {
+    "type": "int",
+    "description": "裁剪上边界",
+    "default": 298
+  },
+  "crop_right": {
+    "type": "int",
+    "description": "裁剪右边界",
+    "default": 742
+  },
+  "crop_bottom": {
+    "type": "int",
+    "description": "裁剪下边界",
+    "default": 503
+  },
+  "scale": {
+    "type": "int",
+    "description": "二维码放大倍数",
+    "default": 4
+  },
+  "auto_check": {
+    "type": "bool",
+    "description": "自动监测 OneBot 是否掉线",
+    "default": true
+  },
+  "check_interval": {
+    "type": "int",
+    "description": "自动检测间隔（秒）",
+    "default": 60,
+    "slider": {
+      "min": 10,
+      "max": 600,
+      "step": 10
+    }
+  },
+  "fail_threshold": {
+    "type": "int",
+    "description": "连续失败多少次判定掉线",
+    "default": 2,
+    "slider": {
+      "min": 1,
+      "max": 10,
+      "step": 1
+    }
+  },
+  "onebot_http": {
+    "type": "string",
+    "description": "OneBot HTTP 地址",
+    "default": "http://127.0.0.1:3000"
+  },
+  "onebot_token": {
+    "type": "string",
+    "description": "OneBot 访问令牌",
+    "default": "",
+    "secret": true,
+    "hint": "没有就留空。"
+  },
+  "save_dir": {
+    "type": "string",
+    "description": "二维码保存目录",
+    "default": "",
+    "hint": "留空使用插件目录下的 data/。"
+  },
+  "notify_umo": {
+    "type": "string",
+    "description": "恢复后通知目标（unified_msg_origin）",
+    "default": "",
+    "hint": "一般留空，在目标会话里发 /qr_here 设置。"
+  }
+}

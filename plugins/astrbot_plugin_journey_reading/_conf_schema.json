@@ -1,0 +1,65 @@
+{
+  "reading": {
+    "type": "object",
+    "description": "① 阅读",
+    "items": {
+      "chunk_chars": {
+        "type": "int",
+        "description": "每段大约多少字",
+        "default": 900,
+        "slider": {
+          "min": 200,
+          "max": 2000,
+          "step": 100
+        },
+        "hint": "按段落切，不会把一句话截断。"
+      }
+    }
+  },
+  "data": {
+    "type": "object",
+    "description": "② 数据",
+    "items": {
+      "journey_path": {
+        "type": "string",
+        "description": "环游世界的存档路径",
+        "default": "",
+        "hint": "留空自动找 data/journey_save/journey.json，用来知道她在哪座城读书。"
+      }
+    },
+    "collapsed": true
+  },
+  "inject_enabled": {
+    "type": "bool",
+    "description": "聊天时告诉她读到哪了",
+    "default": true
+  },
+  "auto": {
+    "type": "object",
+    "description": "③ 自动读取",
+    "items": {
+      "auto_dir": {
+        "type": "string",
+        "description": "自动读取文件夹",
+        "default": "",
+        "hint": "把 txt/md 扔进这个文件夹，插件定时自动收录并读起来；留空关闭。例如 /sdcard/Download/DSH-Go/books"
+      },
+      "auto_scan_minutes": {
+        "type": "int",
+        "description": "扫描间隔（分钟）",
+        "default": 60,
+        "slider": {
+          "min": 5,
+          "max": 720,
+          "step": 5
+        }
+      },
+      "auto_read": {
+        "type": "bool",
+        "description": "定时自动往下读",
+        "default": true,
+        "hint": "每次扫描顺手读一段（读完自动换下一本没读完的）；关掉就只收录不读。"
+      }
+    }
+  }
+}

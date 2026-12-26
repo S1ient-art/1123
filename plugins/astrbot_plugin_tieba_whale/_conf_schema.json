@@ -1,0 +1,125 @@
+{
+  "tieba_bduss": {
+    "type": "string",
+    "description": "贴吧 BDUSS（浏览器 Cookie 里的值）",
+    "hint": "留空 = 匿名只读（不登录也能看吧帖，但更容易撞验证码，且读不到你关注的吧）。填了才会用登录态。",
+    "default": ""
+  },
+  "tieba_stoken": {
+    "type": "string",
+    "description": "可选 STOKEN",
+    "default": ""
+  },
+  "user_agent": {
+    "type": "string",
+    "description": "请求 UA，留空用默认",
+    "default": ""
+  },
+  "auto_enabled": {
+    "type": "bool",
+    "description": "按生物钟自动逛",
+    "default": true
+  },
+  "schedule_windows": {
+    "type": "string",
+    "description": "作息窗口，可多段，如 12:00-14:00,20:00-24:00",
+    "default": "20:00-24:00"
+  },
+  "max_wakes": {
+    "type": "int",
+    "description": "每天最多醒几次（0 = 不自动醒）",
+    "default": 1
+  },
+  "skip_chance": {
+    "type": "float",
+    "description": "今天不想逛的概率（0-1）",
+    "default": 0.3
+  },
+  "min_gap_minutes": {
+    "type": "int",
+    "description": "两次唤醒至少间隔（分钟）",
+    "default": 10
+  },
+  "run_timeout_minutes": {
+    "type": "int",
+    "description": "一轮超时（分钟）",
+    "default": 20
+  },
+  "forums": {
+    "type": "list",
+    "description": "要逛的吧（留空 = 自动读账号关注的吧）",
+    "default": []
+  },
+  "include_keywords": {
+    "type": "list",
+    "description": "标题必须包含其中之一（留空 = 不限）",
+    "default": []
+  },
+  "exclude_keywords": {
+    "type": "list",
+    "description": "标题包含就跳过",
+    "default": []
+  },
+  "candidates_per_run": {
+    "type": "int",
+    "description": "每轮深读几条（1-5）",
+    "default": 3
+  },
+  "deep_read": {
+    "type": "int",
+    "description": "每轮深读上限（1-5）",
+    "default": 3
+  },
+  "use_llm": {
+    "type": "bool",
+    "description": "用模型挑选与判断（关掉只做兜底）",
+    "default": true
+  },
+  "persona_source": {
+    "type": "string",
+    "description": "人格来源",
+    "options": ["astrbot", "custom"],
+    "default": "astrbot"
+  },
+  "persona_text": {
+    "type": "text",
+    "description": "自定义人设（persona_source=custom 时生效）",
+    "default": ""
+  },
+  "write_diary": {
+    "type": "bool",
+    "description": "写两本日记",
+    "default": true
+  },
+  "diary_private_only": {
+    "type": "bool",
+    "description": "日记只在私聊查看",
+    "default": true
+  },
+  "report_detail": {
+    "type": "string",
+    "description": "日报详细程度",
+    "options": ["full", "lite", "none"],
+    "default": "full"
+  },
+  "request_interval_ms": {
+    "type": "int",
+    "description": "请求间隔（毫秒，低于 300 按 300 算）",
+    "default": 1500
+  },
+  "read_per_hour": {
+    "type": "int",
+    "description": "每小时读请求上限",
+    "default": 600
+  },
+  "read_per_day": {
+    "type": "int",
+    "description": "每天读请求上限",
+    "default": 3000
+  },
+  "group_admin_only": {
+    "type": "bool",
+    "description": "群聊里只有管理员能触发跑一轮",
+    "default": true
+  }
+}

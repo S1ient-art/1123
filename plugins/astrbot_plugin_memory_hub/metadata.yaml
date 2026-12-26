@@ -1,0 +1,4 @@
+name: memory_hub
+desc: 三端共享记忆中枢客户端：按消息检索事实注入提示词，把用户透露的新事实写回 127.0.0.1:7799
+author: dsh-go
+version: 1.0.1

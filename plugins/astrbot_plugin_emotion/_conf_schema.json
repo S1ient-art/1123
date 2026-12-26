@@ -1,0 +1,182 @@
+{
+  "base": {
+    "type": "object",
+    "description": "① 情感",
+    "items": {
+      "daily_cap": {
+        "type": "int",
+        "description": "每天情感净变化上限",
+        "default": 45,
+        "slider": {
+          "min": 10,
+          "max": 100,
+          "step": 5
+        },
+        "hint": "防止一天被灌满。"
+      },
+      "travel_daily_cap": {
+        "type": "int",
+        "description": "旅行来源每天净变化上限",
+        "default": 30,
+        "slider": {
+          "min": 0,
+          "max": 60,
+          "step": 5
+        }
+      },
+      "event_cooldown_min": {
+        "type": "int",
+        "description": "同类事件冷却（分钟）",
+        "default": 60,
+        "slider": {
+          "min": 5,
+          "max": 720,
+          "step": 5
+        }
+      },
+      "settle_hours": {
+        "type": "int",
+        "description": "人格结算间隔（小时）",
+        "default": 24,
+        "slider": {
+          "min": 6,
+          "max": 72,
+          "step": 6
+        }
+      },
+      "rule_cooldown_hours": {
+        "type": "int",
+        "description": "结算规则冷却（小时）",
+        "default": 72,
+        "slider": {
+          "min": 24,
+          "max": 168,
+          "step": 24
+        }
+      },
+      "inject_enabled": {
+        "type": "bool",
+        "description": "把情感/人格注入对话",
+        "default": true
+      },
+      "inject_budget": {
+        "type": "int",
+        "description": "注入字数上限",
+        "default": 220,
+        "slider": {
+          "min": 80,
+          "max": 400,
+          "step": 20
+        }
+      },
+      "expression_strength": {
+        "type": "int",
+        "description": "言语影响强度",
+        "default": 80,
+        "slider": {
+          "min": 0,
+          "max": 100,
+          "step": 10
+        },
+        "hint": "越大，注入的表达规则越多、越硬；0 只留人格一句。"
+      },
+      "initial_persona": {
+        "type": "text",
+        "description": "初始人设（决定初始情感）",
+        "default": "",
+        "hint": "写一段你想让她是什么样的话，比如：她有点傲娇，嘴硬心软，容易害羞，喜欢旅行。会解析关键词设定初始情感和人格，并作为对话基底；留空用默认值。"
+      },
+      "bili_events": {
+        "type": "bool",
+        "description": "刷B站联动（观看/心情→情感）",
+        "default": true,
+        "hint": "读取「我会自己刷B站」插件的观看记录与心情，自动生成情感事件，并把当日B站摘要写进记忆中枢。"
+      }
+    }
+  },
+  "proactive": {
+    "type": "object",
+    "description": "② 主动消息",
+    "items": {
+      "proactive_enabled": {
+        "type": "bool",
+        "description": "允许主动消息素材生成",
+        "default": true
+      },
+      "proactive_silence_hours": {
+        "type": "int",
+        "description": "多久没说话才考虑主动",
+        "default": 8,
+        "slider": {
+          "min": 2,
+          "max": 48,
+          "step": 1
+        }
+      },
+      "proactive_threshold": {
+        "type": "int",
+        "description": "想念值达到多少才发",
+        "default": 40,
+        "slider": {
+          "min": 0,
+          "max": 100,
+          "step": 5
+        }
+      },
+      "proactive_daily_max": {
+        "type": "int",
+        "description": "每天最多主动几次",
+        "default": 3,
+        "slider": {
+          "min": 0,
+          "max": 10,
+          "step": 1
+        }
+      },
+      "quiet_start": {
+        "type": "int",
+        "description": "免打扰开始（时）",
+        "default": 23,
+        "slider": {
+          "min": 0,
+          "max": 23,
+          "step": 1
+        }
+      },
+      "quiet_end": {
+        "type": "int",
+        "description": "免打扰结束（时）",
+        "default": 8,
+        "slider": {
+          "min": 0,
+          "max": 23,
+          "step": 1
+        }
+      }
+    },
+    "collapsed": true
+  },
+  "hub": {
+    "type": "object",
+    "description": "③ 共享",
+    "items": {
+      "hub_url": {
+        "type": "string",
+        "description": "DSH 记忆中枢地址",
+        "default": "http://127.0.0.1:7799"
+      },
+      "hub_sync": {
+        "type": "bool",
+        "description": "把情感摘要写进中枢",
+        "default": true
+      },
+      "behaviour_path": {
+        "type": "string",
+        "description": "行为文件路径",
+        "default": "",
+        "hint": "留空写在插件数据目录，旅行插件会自动找。"
+      }
+    },
+    "collapsed": true
+  }
+}

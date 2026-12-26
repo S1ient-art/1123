@@ -1,0 +1,4 @@
+name: dsh_bridge
+desc: 鲸鱼娘 <-> 肥鱼 记忆桥：双向读写对话与天使之魂记忆，走本地 HTTP 7788
+author: dsh-go
+version: 1.0.0
